@@ -1,0 +1,93 @@
+﻿@model MVC_UserRegistractionApp.Models.UserInsert
+@{
+    ViewBag.Title = "Insert_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert_Pageload</h2>
+<div>
+    @using (Html.BeginForm("Insert_Click", "DBInsert", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Name</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Name)
+            @Html.ValidationMessageFor(m => m.Name)
+        </div>
+        <div>
+            <label>Age</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Age)
+            @Html.ValidationMessageFor(m => m.Age)
+        </div>
+        <div>
+            <label>Name</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Address)
+            @Html.ValidationMessageFor(m => m.Address)
+        </div>
+        <div>
+            <label>Email</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+        </div>
+        <div>
+            @Html.TextBox("file", " ", new { Type = "file" })
+        </div>
+        <div>
+            Male
+            @Html.RadioButtonFor(m => m.Gender, "Male")
+            Female
+            @Html.RadioButtonFor(m => m.Gender, "Female")
+
+        </div>
+        <div>
+            <label>State</label>
+        </div>
+        <div>
+            @Html.DropDownList("ddlstate", (SelectList)ViewBag.Selstate, "--select--", new { @class = "form-control" })
+        </div>
+        <div>
+            <label>Qulification</label>
+        </div>
+        <div>
+            @foreach (var item in Model.Myqulification)
+            {
+                <label>
+                    <input type="checkbox" value="@item.Value" checked="@item.Ischecked" name="selectedQual" id="@item.Value" />@Html.Raw(item.Text)
+                </label>
+            }
+        </div>
+        <div>
+            <label>UserName</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Username)
+            @Html.ValidationMessageFor(m => m.Username)
+        </div>
+        <div>
+            <label>Password</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Password)
+        </div>
+        <div>
+            <label>ConfirmPassword</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Cpassword)
+            @Html.ValidationMessageFor(m=>m.Cpassword)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m=>m.Message)
+        </div>
+
+    }
+</div>
+

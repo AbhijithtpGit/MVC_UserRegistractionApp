@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Home</h2>
+
+<div>
+    @Html.ActionLink("UserProfile","profile_Load","DBProfile")
+</div>
+<div>
+    @Html.ActionLink("ChangePassword", "Password_Load","DBpasswordChange")
+</div>
+<div>
+    @Html.ActionLink("Display All Users","Display_pageload", "SelectAll")
+</div>

@@ -1,0 +1,44 @@
+﻿@model MVC_UserRegistractionApp.Models.UserProfile
+@{
+    ViewBag.Title = "profile_Load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>profile_Load</h2>
+<div>
+    @using (Html.BeginForm("Profile_Update", "DBProfile", FormMethod.Post))
+    {
+        <div>
+            <label>Name</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Name)
+        </div>
+        <div>
+            <label>Age</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Age)
+        </div>
+        <div>
+            <label>Address</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Address)
+        </div>
+        <div>
+            <label>Email</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Email)
+        </div>
+        <div>
+            <img src="@Url.Content(@Model.Photo)" alt="hii" height="100px" width="100px" />
+        </div>
+        <div>
+            <input type="submit" value="Update" />
+            @Html.DisplayFor(m=>m.message)
+        </div>
+        
+    }
+</div>
